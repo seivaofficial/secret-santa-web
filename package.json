@@ -1,0 +1,41 @@
+{
+  "name": "secret-santa-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Семейная игра «Тайный Санта» для компьютера и телефона. Установка на главный экран, жеребьёвка и личные конверты.",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "build": "node scripts/build.mjs",
+    "start": "node outputs/web/server.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "tsc --noEmit && npm test",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "0.180.0",
+    "uqr": "0.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.180.0",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.2",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "$esbuild"
+    }
+  }
+}

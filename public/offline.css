@@ -1,0 +1,6 @@
+@font-face{font-family:Onest;src:url(/fonts/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body{margin:0;color:white;background:#041744 url(/art/winter.webp) center / 100% 100% no-repeat;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:1.18rem/1.45 Onest,system-ui,sans-serif;text-align:center}
+main{max-width:22rem;padding:2rem 1.5rem 5rem}
+h1{font-size:2rem;margin:0;color:#ffda7b}
+p{margin:.7rem auto 1.6rem}
+button{color:white;background:linear-gradient(#fa4744,#d91631);width:100%;min-height:60px;padding:1rem;border:none;border-radius:18px;font:inherit;font-weight:700;box-shadow:0 5px #9c1230;cursor:pointer}

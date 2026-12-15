@@ -1,0 +1,30 @@
+/* Family members who play together on one phone */
+.manual-idea>p{font-size:1.1rem;font-weight:620;margin-bottom:8px}
+.manual-idea small{font-weight:460;color:var(--pale)}
+.personal-options{display:grid;gap:18px}
+.personal-options>div,.draw-share{border-radius:20px;background:linear-gradient(135deg,rgba(39,76,150,.79),rgba(12,45,105,.89));border:1px solid var(--edge);padding:18px 19px}
+.personal-options h2{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:1.3rem}
+.personal-options p,.draw-share p{font-size:1.045rem;margin:9px 0 16px;line-height:1.43;color:#f1f6ff}
+.personal-options .text-btn{margin:13px 0 -7px}
+.draw-share{margin:14px 0;padding:15px 17px}
+.draw-share p{margin-top:0;text-align:center;text-wrap:balance}
+.draw-share .text-btn{margin:9px 0 -5px;color:var(--gold)}
+.manual-cta{color:var(--gold);min-height:48px;margin-top:10px;font-size:1.1rem}
+.invite-area .manual-cta+.code-line{margin-top:7px}
+.roster li.has-tools{display:grid;grid-template-columns:43px 1fr auto;column-gap:12px;row-gap:6px;padding:12px 0}
+.roster .has-tools .person{min-width:0;overflow-wrap:anywhere}
+.roster .personal-tools{display:flex;gap:8px;grid-column:1/-1;flex-wrap:wrap}
+.personal-tools button{flex:1 1 auto;display:flex;justify-content:center;align-items:center;gap:7px;max-width:100%;color:#f2f7ff;padding:8px 10px;min-height:45px;border:1px solid #bfdcff52;border-radius:14px;background:rgba(62,105,180,.46);font-size:1rem;line-height:1.25;font-weight:600}
+.personal-tools svg{width:19px}
+.personal-tools .hand-off{color:var(--gold);border-color:#ffdd8266;background:#193f82}
+.roster .manual-help{font-size:1rem;color:var(--pale);margin:11px 0 0}
+.surprise .envelope-for{font-weight:700;color:var(--gold);font-size:1.5rem;line-height:1.24;padding-bottom:16px}
+.roster li.just-added .person small{color:#abffdb;font-weight:630}
+@media(max-width:580px){
+  .personal-options>div{padding:16px}
+  .personal-options .cta{padding-inline:10px;font-size:1.13rem}
+  .roster .personal-tools{gap:7px}
+  .personal-tools button{padding-inline:6px}
+  .personal-tools button:not(.hand-off) svg{display:none}
+  .page-manual .top-art .art{width:72px;height:72px}
+}

@@ -1,0 +1,70 @@
+/* Gift links, including links in the middle of a note */
+.linked-wish{background:var(--glass);border:1px solid var(--edge);border-radius:20px;margin:14px 0 22px}
+.linked-wish .wish-line{margin:0;background:none;border:0}
+.linked-wish .wish-text{border-top:1px solid var(--edge);margin:0 15px 15px;padding-top:12px}
+.wish-text{font-size:1.1rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.message .wish-text{margin-top:10px}
+.gift-url{
+  display:inline-flex;max-width:100%;width:100%;min-height:55px;align-items:center;gap:11px;
+  vertical-align:middle;white-space:normal;padding:10px 12px;margin-block:5px;line-height:1.3;
+  border:1px solid #b6d8ff66;border-radius:15px;background:#205298;color:#fff
+}
+.gift-url>.link-symbol{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:12px;background:#ffda7b;color:#142c58}
+.gift-url>svg{width:22px;height:22px;color:var(--gold)}
+.link-label{flex:1;min-width:0;display:grid;gap:2px}
+.link-label strong{overflow-wrap:anywhere;font-size:1.075rem;line-height:1.23}
+.link-address{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#dfedff;font-size:.98rem}
+.link-run{display:inline-flex;align-items:baseline;vertical-align:middle;max-width:100%;white-space:nowrap;gap:2px}
+.gift-url.inline{width:auto;min-width:0;min-height:44px;margin-block:2px;gap:5px;padding:5px 8px;border-radius:11px}
+.gift-url.inline .link-address{font-size:1.04rem;text-decoration:underline;text-underline-offset:3px;color:#ffdf90;font-weight:600}
+.gift-url.inline .link-label{display:block}
+.wish-preview{min-width:0;margin-top:9px}
+.wish-preview h3{font-size:1.1rem;color:var(--pale);margin-bottom:6px}
+
+/* Host-only draw results */
+.pairs-entry{display:flex;align-items:center;width:100%;gap:12px;min-height:78px;margin:16px 0;border-radius:20px;
+  padding:12px 15px;text-align:left;background:linear-gradient(110deg,#1b478a,#12336c);border:1px solid #ffda7b80}
+.pairs-entry>.art{width:45px;height:45px}
+.pairs-entry span{flex:1;min-width:0;display:grid;gap:3px;line-height:1.24}
+.pairs-entry strong{font-weight:700;font-size:1.17rem;color:#ffe09a}
+.pairs-entry small{font-size:1rem;color:#edf5ff}
+.pairs-entry>svg{color:var(--gold)}
+.page-pairs .heading{margin-bottom:19px}
+.page-pairs .art{width:70px;height:70px}
+.page-pairs .cta.compact{font-size:1.1rem;margin-bottom:18px}
+.pair-filter{margin-bottom:14px}
+.pairs-list{border-radius:21px;border:1px solid var(--edge);background:linear-gradient(135deg,#113577ee,#0a2557f5);overflow:hidden}
+.pairs-list ul{list-style:none;padding:0}
+.pair-head,.pair-row{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:9px;
+  align-items:center;padding:13px 16px;text-align:left;width:100%}
+.pair-head{background:#527acf38;font-size:1.06rem;color:#e4efff;font-weight:580}
+.pair-head span:last-child{grid-column:3}
+.pair-row{min-height:72px;font-weight:620;line-height:1.26;border-top:1px solid var(--edge);font-size:1.12rem}
+.pair-row>svg{color:#a2caff}
+.pair-name small{display:block;font-size:.94rem;color:var(--pale);font-weight:450;margin-top:2px}
+.pair-name,.pair-to{overflow-wrap:anywhere;hyphens:auto;min-width:0}
+.pair-row.known{background:#2850906b}
+.pair-row.known .pair-to,.pair-row.known>svg{color:var(--gold)}
+.pair-show{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#6094e736;border:1px solid #99c6fc59;
+  border-radius:13px;min-height:42px;padding:8px 11px;font-size:1rem;font-weight:580;line-height:1.15}
+.pair-show svg{width:18px;height:18px}
+.page-pairs .primary{margin-top:21px}
+.page-pairs .pair-hide{margin:10px 0 -8px;color:var(--gold)}
+@media (max-width:580px){
+ .linked-wish{background:linear-gradient(135deg,rgba(39,76,150,.93),rgba(12,45,105,.92))}
+ .page-pairs .heading p{font-size:1.03rem}
+}
+@media(max-width:390px){
+ .pair-head,.pair-row{padding:12px;gap:7px;grid-template-columns:minmax(0,1fr) 21px minmax(0,1fr)}
+ .pair-row{font-size:1.075rem}
+ .pair-show{padding:7px;gap:4px}
+ .pairs-entry{padding:11px 13px;gap:9px}
+}
+@media(max-width:355px){
+ .pair-show svg{display:none}
+ .pairs-entry .art{width:37px;height:37px}
+ .pairs-entry small{font-size:.95rem}
+}
+@media(hover:hover){
+ .gift-url:hover,.pairs-entry:hover,.pair-row:hover{background-color:#24579e;filter:brightness(1.12)}
+}

@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Тайный Санта",
+  "short_name": "Тайный Санта",
+  "lang": "ru",
+  "description": "Новогодний обмен подарками для семьи и друзей",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#041744",
+  "theme_color": "#091d46",
+  "categories": ["games", "social"],
+  "icons": [
+    { "src": "/icons/santa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/santa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
