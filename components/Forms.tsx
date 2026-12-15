@@ -48,8 +48,11 @@ export function Settings({game,initialName,send,busy,error,clear,cancel}: FormPr
     send(game ? {action:"edit",code:game.code,version:game.version,...common} : {action:"create",name:name.trim(),...common});
   }
   return <>
-    <Heading title={game?"Настройки игры":"Новая игра"} kind="hat" sub={game?"Участники увидят изменения в игре.":"Вы тоже участвуете в обмене подарками."}/>
-    {!game && <AccessHint/>}
+    <div className="form-intro">
+      <Heading title={game?<>Настройки <span>игры</span></>:<>Новая <span>игра</span></>}
+        kind="hat" sub={game?"Участники увидят изменения в игре.":"Вы тоже участвуете в обмене подарками."}/>
+      {!game && <AccessHint/>}
+    </div>
     <form className="fields" onSubmit={submit} onChange={()=>{clear();setLocal("")}} noValidate>
       {!game && <Name value={name} set={setName}/>}
       <label className="field">
@@ -80,7 +83,7 @@ export function CodeEntry({send,busy,error,clear,initial=""}: FormProps & {initi
   const [code,setCode] = useState(initial);
   const [local,setLocal] = useState("");
   return <>
-    <Heading title="Вход по коду" kind="letter" sub="Введите шесть цифр из приглашения. Код можно узнать у организатора."/>
+    <Heading title={<>Вход <span>по коду</span></>} kind="letter" sub="Введите шесть цифр из приглашения. Код можно узнать у организатора."/>
     <form className="fields" noValidate onSubmit={e=>{
       e.preventDefault();
       if(code.length !== 6) setLocal("В коде должно быть 6 цифр.");
@@ -115,20 +118,22 @@ export function Invitation({game,initialName,send,busy,error,clear,home}:FormPro
   const [wish,setWish] = useState("");
   const [writing,setWriting] = useState(false);
   const [local,setLocal] = useState("");
-  if (game.drawn || game.count >= limits.members) return <>
+  if (game.drawn || game.count >= limits.members) return <div className="invite-ended">
     <Heading kind="cabin" title={game.drawn?"Жеребьёвка уже прошла":"Все места заняты"}
       sub={game.drawn?"Если вы уже участвуете, откройте «Мои игры» в том браузере, где вошли в игру.":"В этой игре уже 100 человек. Можно создать ещё одну игру."}/>
     <button className="cta primary" onClick={home}>На главную</button>
-  </>;
+  </div>;
   return <>
-    <Heading title="Вас приглашают!" kind="letter"/>
-    <div className="invite-note">
-      <h2>{game.title}</h2>
-      <p>Организатор — <bdi>{game.hostName}</bdi></p>
-      <Details game={game}/>
-      <p>Уже в игре · {people(game.count)}</p>
+    <div className="form-intro">
+      <Heading title="Вас приглашают!" kind="letter"/>
+      <div className="invite-note">
+        <h2>{game.title}</h2>
+        <p>Организатор — <bdi>{game.hostName}</bdi></p>
+        <Details game={game}/>
+        <p>Уже в игре · {people(game.count)}</p>
+      </div>
+      <AccessHint code={game.code}/>
     </div>
-    <AccessHint code={game.code}/>
     <form className="fields" onSubmit={e=>{
       e.preventDefault();
       if(!name.trim()) return setLocal("Напишите, как вас зовут.");
@@ -147,7 +152,7 @@ export function Invitation({game,initialName,send,busy,error,clear,home}:FormPro
 export function WishEditor({game,send,busy,error,clear}:FormProps & {game:Game}) {
   const [wish,setWish] = useState(game.wish);
   return <>
-    <Heading kind="letter" title="Письмо Санте" sub="Напишите, что хотите в подарок. Можно добавить ссылки на товары."/>
+    <Heading kind="letter" title={<>Письмо <span>Санте</span></>} sub="Напишите, что хотите в подарок. Можно добавить ссылки на товары."/>
     <form className="fields" onSubmit={e=>{e.preventDefault();send({action:"wish",code:game.code,wish})}}>
       <WishBox value={wish} change={s=>{setWish(s);clear()}}/>
       <ErrorLine text={error}/>

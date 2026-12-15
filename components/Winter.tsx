@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { CalendarDays, ChevronDown, CircleHelp, Coins, Download, Gift, Layers3, MailOpen, Share, Smartphone, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, CalendarDays, ChevronDown, CircleHelp, Coins, Download, Gift, Layers3, MailOpen, Share, Smartphone, Volume2, VolumeX, X } from "lucide-react";
 import { prettyBudget, prettyDate } from "@/lib/client";
 import type { GameSummary } from "@/lib/game";
 
@@ -72,13 +72,18 @@ export function Snow() {
   return <canvas className="snow" ref={ref} aria-hidden="true" />;
 }
 
-export function Header({home, games, back, onGames, onHelp, sound, toggleSound}: {
+export function Header({home, games, back, onGames, onHelp, sound, toggleSound, onHome, inGames}: {
+  onHome:()=>void; inGames:boolean;
   home:boolean; games:number; back:()=>void; onGames:()=>void; onHelp:()=>void; sound:boolean; toggleSound:()=>void;
 }) {
   return <header className="app-head">
-    {home ?
-      <button type="button" className="pill" onClick={onGames}><Layers3/>Мои игры{games > 0 && <span className="count">{games}</span>}</button>
-      : <button type="button" className="pill" onClick={back}>Назад</button>}
+    {!home && <>
+      <button type="button" className="site-logo" onClick={onHome} aria-label="Тайный Санта · На главную">
+        <Art kind="hat"/><span>Тайный <strong>Санта</strong></span>
+      </button>
+      <button type="button" className="pill back" onClick={back}><ArrowLeft/>Назад</button>
+    </>}
+    {!inGames && <button type="button" className="pill my-games" onClick={onGames}><Layers3/>Мои игры{games > 0 && <span className="count">{games}</span>}</button>}
     <div className="head-end">
       <button type="button" className="pill help" aria-haspopup="dialog" onClick={onHelp}><CircleHelp/>Как играть</button>
       <button type="button" className="pill sound" aria-label={sound?"Выключить звуки":"Включить звуки"}
@@ -119,7 +124,7 @@ export function Details({game}:{game:GameSummary}) {
   </div>;
 }
 
-export function Dialog({close,title,children}:{close:()=>void;title:string;children:React.ReactNode}) {
+export function Dialog({close,title,children,className=""}:{close:()=>void;title:string;children:React.ReactNode;className?:string}) {
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useId();
   useEffect(()=>{
@@ -129,7 +134,7 @@ export function Dialog({close,title,children}:{close:()=>void;title:string;child
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
     return () => { dlg.close?.(); document.body.style.overflow=restore; };
   },[]);
-  return <dialog ref={ref} className="dialog"
+  return <dialog ref={ref} className={"dialog "+className}
     onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}} aria-labelledby={heading}>
     <div className="dialog-body">
       <button type="button" className="close-dialog" aria-label="Закрыть" onClick={close}><X/></button>

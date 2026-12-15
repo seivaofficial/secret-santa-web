@@ -1,0 +1,252 @@
+/* Narrow screens keep one continuous task order. */
+.site-logo,.inner .my-games,.back svg,.roster .add-here,.waiting-guests,.invite-area h2,.game-item>svg{display:none}
+.room-layout {display:flex;flex-direction:column}
+.room-banner,.room-main,.room-people {display:contents}
+.room-menu {order:10;margin-top:14px;border-radius:15px}
+.roster-filter {margin-top:16px}
+.roster-filter .input-box input {color:#12234a;caret-color:#104783}
+.roster li {scroll-margin-block:14px}
+.no-match {color:var(--pale);padding:12px 0}
+.games-actions .text-btn {margin-top:14px}
+.room-main .error-line {margin-block:12px}
+@media(max-width:799px) {
+  .room-layout.drawn .room-title {order:1}
+  .drawn .room-title .top-art {display:none}
+  .drawn .room-title .heading {margin:0 0 10px}
+  .drawn .room-title h1 {font-size:1.45rem}
+  .drawn .room-title {margin:28px 0 0;border:0;border-top:1px solid var(--edge);padding:22px 0 6px}
+  .drawn :is(.draw-actions,.guest-help) {order:2}
+  .drawn :is(.wish-line,.linked-wish,.pending) {order:3}
+  .drawn .roster {order:4}
+}
+@media(max-width:580px) {
+  .room-menu,.page-games .games-actions .text-btn {background:#0a275ec9}
+}
+@media (min-width:800px) {
+  .inner {
+    --frost:linear-gradient(145deg,rgba(26,62,132,.94),rgba(9,34,86,.96) 84%);
+    --lift:inset 0 1px 1px #e2f2ff1a,0 18px 44px #00113040;
+    --rim:1px solid rgba(187,222,255,.3);
+    --card-pad:clamp(22px,2.35vw,32px);
+    --gap:clamp(20px,2.15vw,32px);
+    --side:clamp(30px,5vw,92px);
+    --board-width:1160px;
+  }
+  .inner:before {background-image:linear-gradient(180deg,#010b3324,#04164c14 57%,#0524658f 81%,#07266724),url(/art/village.webp)}
+  .inner .app-head,.inner .inside {
+    width:calc(100% - 2 * var(--side) - var(--left) - var(--right));max-width:var(--board-width);
+    margin-inline:auto;position:relative;inset:auto;
+  }
+  .inner .app-head {margin-top:calc(var(--top) + clamp(18px,3.2vh,38px));gap:12px;flex-wrap:wrap}
+  .site-logo {display:flex;align-items:center;gap:8px;font:1000 1.8rem/1 var(--display);letter-spacing:-.04em;margin-right:15px;text-shadow:0 3px 4px #0311375c}
+  .site-logo .art {width:55px;height:55px;transform:rotate(-10deg)}
+  .site-logo strong {color:var(--gold);font-weight:inherit}
+  .inner .my-games,.back svg {display:flex}
+  .inner .back {margin-right:auto}
+  .inner .pill {background-color:#0d2863b8}
+  .inner .inside {padding:clamp(28px,4.5vh,68px) 0 calc(var(--bottom) + clamp(42px,8vh,110px))}
+  .inner .panel:not(.page-find,.page-gone) {
+    max-width:var(--board-width);border:0;padding:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none
+  }
+  .inner .panel>* {min-width:0}
+
+  /* Room heading, game controls and live guest list */
+  .room-layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--gap);align-items:start}
+  .room-banner {display:flex;align-items:center;grid-column:1/-1;gap:24px}
+  .room-title {flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 28px;margin:0;padding:0;border:0}
+  .room-title .heading {display:contents}
+  .room-title h1 {align-self:end;text-align:left;font-size:clamp(2.35rem,3.55vw,3.35rem);line-height:1.07;
+    letter-spacing:-.035em;text-wrap:pretty;text-shadow:0 1px #dfeeff,0 2px #81a3d9,0 5px 9px #0011344a}
+  .room-title .top-art {grid-row:span 2;margin:0}
+  .room-title .top-art .shine {width:16px;left:-6px;top:22%}
+  .room-title .top-art .shine:last-of-type {left:auto;right:-9px;top:55%;width:12px}
+  .room-title .art {width:clamp(98px,9vw,122px);height:auto;filter:drop-shadow(0 7px 20px #2675d36b)}
+  .room-title .details {justify-content:flex-start;align-self:start;gap:10px 25px;font-size:1.18rem}
+  .room-title .details svg {font-size:1.1rem}
+  .room-menu {width:auto;max-width:32%;margin:0;padding:12px 18px;border-radius:15px;background:#15428a75;border:var(--rim)}
+  .room-main,.room-people {display:grid;align-content:start;gap:20px;grid-template-columns:minmax(0,1fr);min-width:0}
+  .room-main {position:sticky;top:20px}
+  .room-layout.showing {grid-template-columns:minmax(0,1fr)}
+  .showing .room-main {position:static}
+  .room-layout :is(.invite-area,.waiting-note,.roster,.linked-wish,.room-main>.wish-line,.surprise:not(.opened)),
+  .page-games .game-item,.pairs-list,.surprise .appear,.page-pass .gift-intro {
+    background:var(--frost);box-shadow:var(--lift);border:var(--rim);border-radius:28px;
+    padding:var(--card-pad);margin:0;min-width:0;
+  }
+  .room-layout .invite-area h2 {display:block;font-size:1.86rem}
+  .room-layout .invite-area .hint {text-align:left;margin:10px 0 22px;text-wrap:pretty}
+  .invite-area .cta+.cta {margin-top:17px}
+  .room-layout .invite-area .code-line {margin-top:21px;padding-top:15px}
+  .code-line strong {font-size:1.45rem;letter-spacing:.08em}
+  .code-line button {font-size:1.06rem}
+  .waiting-note {text-align:left}
+  .waiting-note h2 {justify-content:flex-start;font-size:1.88rem}
+  .waiting-note p {margin-top:16px}
+  .room-layout .room-main>.wish-line,.room-layout .linked-wish .wish-line {padding:18px 22px;gap:17px}
+  .room-layout .linked-wish {padding:0}
+  .room-main .linked-wish .wish-text {margin-inline:22px;margin-bottom:20px}
+  .room-main .wish-line .art {width:63px;height:63px}
+  .room-main .wish-line strong {font-size:1.26rem}
+  .room-main .wish-line svg {color:var(--gold);width:23px;height:23px}
+  .room-layout .pending,.room-layout .error-line {margin:0}
+  .room-layout .surprise .error-line {margin:16px 0 0}
+
+  .invite-area .add-above,.roster .manual-cta {display:none}
+  .roster .roster-top {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .roster h2 {font-size:1.77rem}
+  .roster h2>span {background:#aecfff26;line-height:1.35;font-size:1.1rem}
+  .roster h2 svg {width:27px;height:27px;color:var(--gold)}
+  .roster .add-here {display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-weight:650;font-size:1rem;
+    color:#fff;border:1px solid #a8d2ff7d;background:#6096e331;padding:9px 14px;border-radius:14px}
+  .roster ul {margin-top:16px}
+  .roster li,.roster li.has-tools {padding:13px 0;min-height:74px;gap:12px}
+  .roster li:last-child {border:0;padding-bottom:3px}
+  .roster .person {font-size:1.16rem}
+  .roster .person small {font-size:1rem}
+  .roster .avatar {width:46px;height:46px}
+  .roster li.has-tools {grid-template-columns:46px minmax(0,1fr) auto auto}
+  .roster .personal-tools {grid-column:3;grid-row:1;flex-wrap:nowrap;align-items:center}
+  .roster .has-tools .remove {grid-column:4;grid-row:1}
+  .roster .personal-tools button {flex:none;min-height:44px;padding:9px 13px;gap:8px;color:#ffdf92;border-color:#f8d88669;background:#3465b342}
+  .roster .personal-tools button[title] {padding:7px;background:none;border:0;color:#d9e9ff;width:44px}
+  .roster .personal-tools button[title] span {display:none}
+  .roster .personal-tools button {max-width:100%}
+  .roster .waiting-guests {border-top:1px solid var(--edge);margin-top:13px;text-align:center;display:grid;justify-items:center;gap:14px;
+    padding:26px 10px 8px;color:var(--pale);font-size:1.09rem;text-wrap:balance}
+  .waiting-guests p {max-width:25em}
+  .waiting-guests .art {width:106px;height:106px;transform:rotate(-7deg)}
+
+  /* The draw, private envelope and the host's lookup table */
+  .room-layout.drawn .top-art {display:none}
+  .drawn .room-title {display:flex;gap:12px 26px;flex-wrap:wrap;align-items:center}
+  .drawn .room-title h1 {align-self:center;font-size:clamp(2.15rem,3vw,2.75rem)}
+  .drawn .room-title .details {align-self:center;margin-left:auto}
+  .surprise:not(.opened) .present {width:min(92%,34vh,340px);margin:-18px auto 6px}
+  .surprise .gift-intro h1 {font-size:clamp(1.9rem,2.6vw,2.4rem)}
+  .surprise.opened,.page-pass .surprise {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+  .surprise.opened .present,.page-pass .surprise .present {width:min(100%,520px);margin:0 auto}
+  .surprise h1.recipient {font-size:clamp(2.8rem,4vw,4rem)}
+  .surprise .message {margin:22px 0}
+  .surprise .envelope-for {font-size:1.8rem}
+  .draw-actions {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:14px}
+  .draw-actions .pairs-entry,.draw-actions .draw-share {margin:0}
+  .draw-actions .pairs-entry {padding:14px;gap:10px}
+  .draw-actions .pairs-entry .art {width:50px;height:50px}
+  .draw-actions .pairs-entry small {margin-top:4px}
+  .draw-actions .draw-share {display:grid;align-content:center;gap:5px;padding:10px 12px}
+  .draw-actions .draw-share .cta {min-height:46px;padding:8px 10px;font-size:1.05rem}
+  .draw-actions .draw-share .text-btn {margin:0;font-size:1rem;min-height:42px}
+  .draw-actions .draw-share p {display:none}
+  .room-people .guest-help {text-align:left;margin:0;font-size:1.1rem}
+  .page-pairs {display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:18px clamp(36px,5vw,72px);
+    grid-template-rows:auto 1fr;align-items:start}
+  .pairs-guide {grid-area:1/1;align-self:end}
+  .page-pairs .art {width:146px;height:146px}
+  .page-pairs .heading {margin-bottom:24px}
+  .page-pairs .heading h1 {font-size:clamp(2.3rem,3.5vw,3.1rem)}
+  .page-pairs .heading p {font-size:1.18rem;margin-top:16px}
+  .page-pairs .cta {margin:0}
+  .page-pairs .pairs-results {grid-area:1/2/3;align-self:start}
+  .page-pairs>.primary {grid-area:2/1}
+  .pairs-list {padding:0}
+  .pair-row,.pair-head {padding:17px 26px;gap:24px;font-size:1.15rem}
+  .pair-row {min-height:82px}
+  .pair-head span:last-child,.pair-to {text-align:right}
+  .pair-show {padding-inline:17px}
+  .page-pairs .pairs-all {margin-bottom:0}
+  .pairs-results .empty {margin:0;padding:32px;background:var(--frost);border:var(--rim);border-radius:24px}
+
+  /* Saved games */
+  .page-games {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:34px}
+  .games-heading .heading {display:flex;align-items:center;gap:26px;margin:0}
+  .games-heading h1 {font-size:clamp(2.5rem,4vw,3.6rem)}
+  .games-heading .art {width:110px;height:110px}
+  .games-heading .top-art {margin:0}
+  .games-heading .top-art .shine {left:0}
+  .games-heading .top-art .shine:last-of-type {right:-5px;left:auto}
+  .games-actions {grid-area:1/2;display:flex;gap:18px;align-items:center}
+  .games-actions .cta,.games-actions .text-btn {width:auto;min-height:55px;padding:12px 22px;font-size:1.15rem}
+  .games-actions .text-btn {margin:0;border:var(--rim);border-radius:19px;background:#183778c9}
+  .game-collection {grid-column:1/-1}
+  .game-collection .empty,.game-collection .error-line,.game-collection>.cta {max-width:36em;margin:16px auto}
+  .games {grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:0}
+  .page-games .game-item {gap:18px;min-height:145px;padding:22px}
+  .page-games .game-item strong {font:900 1.48rem/1.2 var(--display)}
+  .page-games .game-item>span {font-size:1.07rem;gap:6px}
+  .page-games .game-item>.art {width:76px;height:76px}
+  .game-item:only-child>span {grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 22px}
+  .game-item:only-child .status {grid-area:1/2/3/3;font-weight:680;font-size:1.2rem}
+  .game-item:only-child strong {font-size:1.76rem}
+  .game-item:only-child .saved-info {font-size:1.15rem}
+  .game-item>svg {display:block;width:22px;color:var(--gold)}
+}
+@media (min-width:800px) and (max-width:1170px) {
+  .roster h2 svg {display:none}
+  .roster .roster-top {gap:8px}
+  .roster .add-here {padding-inline:10px}
+  .roster li.has-tools {column-gap:7px}
+  .roster .personal-tools {gap:3px}
+  .roster .personal-tools button {padding:9px 10px}
+  .roster .personal-tools svg {width:18px}
+  .draw-actions {grid-template-columns:minmax(0,1fr);gap:10px}
+  .draw-actions .draw-share {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .draw-actions .draw-share button {width:auto}
+}
+@media (min-width:800px) and (hover:hover) {
+  .inner .pill:hover,.roster .add-here:hover,.roster .personal-tools button:hover,.room-menu:hover,.games-actions .text-btn:hover {background-color:#3967ac}
+  .site-logo:hover,.room-main .wish-line:hover,.page-games .game-item:hover {filter:brightness(1.14)}
+  .roster .remove:hover {background-color:#ae314c}
+}
+
+@media(min-width:800px) and (max-height:840px) {
+  .inner {--card-pad:clamp(19px,2.9vh,26px);--gap:clamp(18px,2.75vh,24px)}
+  .inner .app-head {margin-top:calc(var(--top) + 18px)}
+  .inner .inside {padding-block:clamp(20px,3.5vh,30px) calc(36px + var(--bottom))}
+  .room-title .art {width:100px}
+  .roster li,.roster li.has-tools {min-height:69px;padding-block:11px}
+  .roster ul {margin-top:12px}
+  .roster .waiting-guests {gap:11px;padding-top:22px}
+  .waiting-guests .art {width:100px;height:100px}
+  .draw-actions .draw-share {gap:1px}
+  .room-main .wish-line .art {width:56px;height:56px}
+  .room-layout .room-main>.wish-line,.room-layout .linked-wish .wish-line {padding-block:15px}
+}
+@media(min-width:800px) and (max-width:959px) {
+  .inner {--side:28px;--gap:18px;--card-pad:19px}
+  .inner .app-head,.inner .head-end {gap:9px}
+  .inner .site-logo {font-size:1.45rem;margin-right:4px}
+  .inner .site-logo .art {width:41px;height:41px}
+  .inner .app-head .pill {font-size:1rem;padding-inline:11px;gap:7px}
+  .room-title h1 {font-size:2.14rem}
+  .room-title .art {width:80px}
+  .room-title .details {font-size:1.08rem}
+  .room-layout {grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}
+  .room-layout .cta,.invite-area h2 {font-size:1.13rem}
+  .room-layout .cta {padding-inline:10px;gap:8px}
+  .roster h2 {font-size:1.48rem;gap:7px}
+  .roster .add-here {font-size:.98rem;gap:6px}
+  .roster .person,.room-main .wish-line strong {font-size:1.12rem}
+  .draw-actions .draw-share button {flex:1 1 auto}
+  .inner .page-games {grid-template-columns:minmax(0,1fr) auto;gap:18px}
+  .games-heading h1 {font-size:2rem}
+  .games-heading .art {width:75px;height:75px}
+  .games-actions .cta,.games-actions .text-btn {font-size:1rem;padding-inline:14px}
+  .page-pairs {column-gap:26px}
+}
+@media(min-width:800px) and (max-width:1080px) {
+  .roster li.has-tools {grid-template-columns:46px minmax(0,1fr) auto}
+  .roster .has-tools .remove {grid-column:3}
+  .roster .personal-tools {grid-column:1/-1;grid-row:2;gap:8px}
+  .roster .personal-tools button,.roster .personal-tools button[title] {flex:1 1 auto;width:auto}
+  .roster .personal-tools button[title] span {display:inline}
+  .room-main .wish-line>span span {white-space:normal}
+}
+@media (min-width:1500px) {
+  .inner {--board-width:clamp(1160px,78vw,1360px);--card-pad:34px}
+  .inner .room-layout,.inner .page-games {--gap:36px}
+  .roster .personal-tools button[title] {width:auto;gap:8px}
+  .roster .personal-tools button[title] span {display:inline}
+  .room-layout :is(.roster,.invite-area,.waiting-note) {padding-inline:34px}
+  .room-layout .cta.primary {min-height:66px;font-size:1.36rem}
+  .room-layout .invite-area .hint,.waiting-note p {font-size:1.19rem}
+}

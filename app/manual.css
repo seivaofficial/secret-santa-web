@@ -1,11 +1,8 @@
 /* Family members who play together on one phone */
 .manual-idea>p{font-size:1.1rem;font-weight:620;margin-bottom:8px}
 .manual-idea small{font-weight:460;color:var(--pale)}
-.personal-options{display:grid;gap:18px}
-.personal-options>div,.draw-share{border-radius:20px;background:linear-gradient(135deg,rgba(39,76,150,.79),rgba(12,45,105,.89));border:1px solid var(--edge);padding:18px 19px}
-.personal-options h2{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:1.3rem}
-.personal-options p,.draw-share p{font-size:1.045rem;margin:9px 0 16px;line-height:1.43;color:#f1f6ff}
-.personal-options .text-btn{margin:13px 0 -7px}
+.draw-share{border-radius:20px;background:linear-gradient(135deg,rgba(39,76,150,.79),rgba(12,45,105,.89));border:1px solid var(--edge);padding:18px 19px}
+.draw-share p{font-size:1.045rem;margin:9px 0 16px;line-height:1.43;color:#f1f6ff}
 .draw-share{margin:14px 0;padding:15px 17px}
 .draw-share p{margin-top:0;text-align:center;text-wrap:balance}
 .draw-share .text-btn{margin:9px 0 -5px;color:var(--gold)}
@@ -21,8 +18,6 @@
 .surprise .envelope-for{font-weight:700;color:var(--gold);font-size:1.5rem;line-height:1.24;padding-bottom:16px}
 .roster li.just-added .person small{color:#abffdb;font-weight:630}
 @media(max-width:580px){
-  .personal-options>div{padding:16px}
-  .personal-options .cta{padding-inline:10px;font-size:1.13rem}
   .roster .personal-tools{gap:7px}
   .personal-tools button{padding-inline:6px}
   .personal-tools button:not(.hand-off) svg{display:none}

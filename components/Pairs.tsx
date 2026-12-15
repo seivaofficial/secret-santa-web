@@ -57,6 +57,7 @@ export function Pairs({game,back}:{game:Game;back:()=>void}) {
   const matches=game.members.filter(p=>normalize(p.name).includes(normalize(query)));
   const revealed=new Map(visible.map(pair=>[pair.giverId,names.get(pair.recipientId)]));
   return <>
+    <div className="pairs-guide">
     <Heading kind="star" title="Кто кому дарит" sub={all
       ?"Слева имя того, кто дарит подарок, справа — кто его получит. Спрячьте список, прежде чем передать телефон."
       :"Нажмите на имя того, кому нужна подсказка. Остальные пары останутся скрыты."}/>
@@ -71,6 +72,8 @@ export function Pairs({game,back}:{game:Game;back:()=>void}) {
       {loading==="all"?<><LoaderCircle className="spin"/>Открываем…</>:all?<><EyeOff/>Скрыть все пары</>:<><Eye/>Показать все пары</>}
     </button>}
     <ErrorLine text={error}/>
+    </div>
+    <div className="pairs-results">
     {matches.length?<div className="pairs-list">
       <div className="pair-head" aria-hidden="true"><span>Кто дарит</span><span>Кому</span></div>
       <ul>{matches.map(giver=>{
@@ -91,6 +94,7 @@ export function Pairs({game,back}:{game:Game;back:()=>void}) {
     {!!visible.length && (!all || game.count>5) && <button type="button" className="text-btn pair-hide" onClick={hide}>
       <EyeOff/>{all?"Скрыть все имена":"Скрыть имя"}
     </button>}
+    </div>
     <button type="button" className="cta primary" onClick={back}>Вернуться в игру</button>
   </>;
 }

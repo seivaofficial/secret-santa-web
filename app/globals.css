@@ -194,7 +194,7 @@ svg{width:1.25em;height:1.25em;flex:none;stroke-width:2.1}
 @media(max-width:20rem){
   .inner .app-head{position:relative;inset:auto;margin:calc(var(--top) + var(--inset)) calc(var(--right) + 11px) 0 calc(var(--left) + 11px)}
   .inner .inside{padding-top:18px}
-  .roster h2,.details,.personal-options h2{flex-wrap:wrap}
+  .roster h2,.details{flex-wrap:wrap}
   .fields .field .input-box{gap:6px;padding-inline:9px}
   .panel .code-input{letter-spacing:.18em;font-size:clamp(1.28rem,9.7vw,1.85rem)}
 }

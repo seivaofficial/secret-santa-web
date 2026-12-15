@@ -23,7 +23,7 @@ export function useFormKeyboard() {
       if (document.querySelector(".fields button:active")) return;
       const input = document.activeElement;
       if (!(input instanceof HTMLTextAreaElement || input instanceof HTMLInputElement) ||
-          input.readOnly || input.type === "date" || !input.closest(".fields")) return reset();
+          input.readOnly || input.type === "date" || !input.closest(".fields,.roster-filter")) return reset();
       if (editor && editor !== input) reset();
 
       // The browser or the OS may report the smaller viewport first.

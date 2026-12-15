@@ -20,16 +20,45 @@
 .via-tg {background:linear-gradient(150deg,#087dbd,#0565ac)}
 .via-max {background:linear-gradient(125deg,#1c78d9 5%,#6641d9 62%,#943ac8)}
 .quick-share a:hover{filter:brightness(1.1)}
-.dialog .invitation .cta {margin-top:10px}
-.dialog .invitation .text-btn {margin-top:3px;font-size:1.03rem}
-.dialog .invitation .copy-invite {min-height:48px;gap:7px}
-.dialog .invitation .text-btn[aria-live] {color:#fff}
-.dialog .invitation .save-qr.text-btn {margin-top:9px}
-.invitation .local-warning,.invitation .share-help{margin:13px 0;color:var(--gold);font-size:1rem;line-height:1.34}
+:is(.page-personal,.share-dialog) .invitation .cta {margin-top:10px}
+:is(.page-personal,.share-dialog) .invitation .text-btn {margin:3px 0 0;font-size:1.03rem}
+.invitation .copy-invite {min-height:48px;gap:7px}
+.invitation .text-btn[aria-live] {color:#fff}
+.invitation .copy-invite:hover {color:var(--gold)}
+.invitation .save-qr.text-btn {margin-top:9px}
+.invitation .local-warning,.invitation .share-help{margin:13px 0 0;color:var(--gold);font-size:1rem;line-height:1.34}
 .copy-fallback textarea{margin-top:8px;font-size:1rem}
+.share-choices .copy-options .text-btn:first-child:not(:only-child){margin-bottom:0}
+.share-choices .copy-options .text-btn+.text-btn{margin:0}
+.share-choices .copy-fallback {display:block;padding-block:10px}
+.share-choices>p[role="status"]{margin-top:14px}
+.private-qr {display:flex;align-items:center;gap:6px;min-height:33px;color:#ffe399;font-weight:640}
+.private-qr svg{width:18px}
+.personal-title {text-align:center;margin-bottom:18px}
+.personal-title>span {display:flex;align-items:center;justify-content:center;gap:8px;color:var(--gold);font-weight:620;margin-bottom:5px}
+.personal-title svg{width:20px}
+.private-notice {font-size:1.045rem;line-height:1.4;text-wrap:pretty;color:#eff5ff}
+.private-notice {margin:12px auto 0;text-wrap:balance}
+.page-personal .pass-here {width:auto;margin:0 auto 18px;padding-inline:24px}
+.pass-here span:last-child {display:none}
+.personal-missing {max-width:32rem;margin:auto;text-align:center}
+.personal-missing p{margin:16px 0 24px}
+@media (max-width:580px) {
+  .page-personal .personal-title {margin-bottom:12px}
+  .page-personal .invitation .qr-scene {padding:12px 10px;gap:6px}
+  .page-personal .qr-scene:not(.large) .qr-zoom {width:min(65%,max(146px,18vh),192px)}
+  .page-personal .invitation h3 {margin:12px auto}
+  .page-personal .share-choices {padding:1px 13px 18px;border-radius:22px;background:linear-gradient(145deg,#143471cc,#071f53f5);border:1px solid var(--edge);margin-top:12px}
+  .page-personal .invitation .text-btn {font-size:1rem}
+  .page-personal .invitation .copy-invite {min-height:45px}
+  .private-notice {font-size:1rem}
+  .invitation .local-warning{font-size:.97rem;margin-top:9px}
+  .page-personal .private-qr {max-width:calc(100% - 52px)}
+  .private-qr {font-size:1rem;margin-right:12px}
+}
 @media (max-width:370px) {
   .quick-share a {font-size:1rem;gap:5px}
-  .dialog .invitation .text-btn{font-size:1rem}
+  .invitation .text-btn{font-size:1rem}
   .qr-code {font-size:.96rem;padding-inline:9px}
   .qr-code strong {font-size:1.2rem}
 }
@@ -37,4 +66,40 @@
   .invitation .qr-scene{padding:10px 10px 15px;gap:4px}
   .qr-scene:not(.large) .qr-zoom {width:min(68%,148px)}
   .invitation h3{margin:12px auto 9px}
+}
+
+@media (min-width: 800px) {
+  .dialog.share-dialog {width:min(920px,94vw);max-width:none}
+  .share-dialog .dialog-body {padding:32px 36px 36px}
+  .share-dialog .close-dialog {top:20px;right:24px}
+  .share-dialog .dialog-body h2 {font-size:2.1rem;margin-bottom:25px}
+  .share-dialog .invitation {display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:34px}
+  .share-dialog .invitation .qr-scene {padding-block:28px 24px;gap:18px}
+  .share-dialog .invitation .qr-scene:not(.large) .qr-zoom {width:min(67%,240px)}
+  .share-dialog .invitation h3 {font-size:1.4rem;margin:0 0 17px;text-align:left}
+  .share-dialog .invitation .copy-options {margin-top:6px}
+}
+@media (min-width: 800px) {
+  .page-personal .personal-title {margin:0 0 24px}
+  .pass-here span:first-of-type {display:none}
+  .pass-here span:last-child {display:inline}
+  .page-personal .pass-here {margin:-5px auto 25px}
+  .page-personal .qr-preview {border:var(--rim);border-radius:28px;background:#081e4dd9;box-shadow:var(--lift);padding-bottom:18px}
+  .page-personal .qr-preview p{padding-inline:16px}
+  .personal-title h1 {font-size:clamp(2.65rem,4vw,3.4rem)}
+  .personal-title>span {font-size:1.25rem}
+  .page-personal .invitation {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,42px);align-items:center;max-width:1080px;margin:auto}
+  .page-personal .invitation .qr-scene {padding:clamp(18px,4vh,40px) 18px 24px;gap:22px;border-radius:28px 28px 0 0;border:0}
+  .page-personal .invitation .qr-scene:not(.large) .qr-zoom {width:min(65%,33vh,296px)}
+  .page-personal .large .qr-zoom{width:88%}
+  .page-personal .share-choices {border-radius:30px;border:var(--rim);background:var(--frost);box-shadow:var(--lift);padding:clamp(26px,3vw,38px)}
+  .page-personal .invitation h3 {margin:0 0 22px;font:900 1.8rem/1.15 var(--display);letter-spacing:-.02em;text-align:left}
+  .page-personal .invitation .cta {min-height:56px;margin-top:14px}
+  .page-personal .copy-options {margin:12px 0}
+  .page-personal .copy-options .text-btn {justify-content:flex-start;text-align:left;font-size:1.11rem;gap:12px;padding-inline:8px}
+  .page-personal .invitation .text-btn:hover {color:var(--gold)}
+  .page-personal .invitation .private-notice {margin-top:16px;font-size:1.125rem;color:white}
+  .private-notice,.local-warning {text-shadow:0 2px 5px #021339}
+  .page-personal .qr-scene .art:first-child {width:21%;height:auto;left:0}
+  .page-personal .qr-scene .art:nth-child(2) {height:auto;right:1%}
 }

@@ -1,15 +1,49 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Download, ImageUp, Maximize2, MessageCircle, Minimize2, Send, Share2 } from "lucide-react";
+import { Check, Copy, Download, HandHeart, ImageUp, Link2, LockKeyhole, Maximize2, MessageCircle, Minimize2, Send, Share2 } from "lucide-react";
 import { encode } from "uqr";
-import { invitation, canSendImage } from "@/lib/invitation";
+import { invitation, personalInvitation, canSendImage, type Invite } from "@/lib/invitation";
 import { invitationCard } from "@/lib/invitation-card";
 import { copyText } from "@/lib/client";
-import type { Game } from "@/lib/game";
+import type { Game, Member } from "@/lib/game";
 import { Art, Dialog } from "./Winter";
 import "./InviteQR.css";
 
 export function InviteQR({game,close}:{game:Game;close:()=>void}) {
   const invite = useMemo(()=>invitation(game),[game]);
+  return <Dialog title="Приглашение" close={close} className="share-dialog">
+    <ShareOptions invite={invite}/>
+  </Dialog>;
+}
+
+export function PersonalLink({member,game,pass,back}:{
+  member:Member;game:Game;pass:()=>void;back:()=>void;
+}) {
+  const { title, code, date, budget, drawn } = game;
+  const { name, ticket } = member;
+  const invite = useMemo(()=>{
+    try {return personalInvitation({title,code,date,budget,drawn},{name,ticket})}
+    catch {return null}
+  },[title,code,date,budget,drawn,name,ticket]);
+  if (!invite) return <div className="personal-missing">
+    <h1>Личная ссылка недоступна</h1>
+    <p>Вернитесь в игру и проверьте список участников.</p>
+    <button className="cta primary" onClick={back}>Вернуться в игру</button>
+  </div>;
+  return <>
+    <header className="personal-title">
+      <span><LockKeyhole/>Личная ссылка</span>
+      <h1><bdi>{name}</bdi></h1>
+    </header>
+    {game.drawn && <button type="button" className="cta ghost compact pass-here" onClick={pass}>
+      <HandHeart/><span>Передать телефон</span><span>Открыть конверт на этом устройстве</span>
+    </button>}
+    <ShareOptions invite={invite} key={member.id}/>
+  </>;
+}
+
+type CopyChoice = "text" | "link";
+
+function ShareOptions({invite}:{invite:Invite}) {
   const qr = useMemo(() => {
     const { data, size } = encode(invite.url, { ecc:"M", border:4 });
     const path = data.map((row,y) => row.map((dark,x) => dark ? "M"+x+" "+y+"h1v1h-1z" : "").join("")).join("");
@@ -18,8 +52,8 @@ export function InviteQR({game,close}:{game:Game;close:()=>void}) {
   const [asset,setAsset]=useState<{url:string;file:File}|null>(null);
   const [failed,setFailed]=useState(false);
   const [enlarged,zoom]=useState(false);
-  const [copied,setCopied]=useState(false);
-  const [manual,setManual]=useState(false);
+  const [copied,setCopied]=useState<CopyChoice|null>(null);
+  const [manual,setManual]=useState<CopyChoice|null>(null);
   const [message,setMessage]=useState("");
   const [sending,setSending]=useState(false);
 
@@ -34,12 +68,19 @@ export function InviteQR({game,close}:{game:Game;close:()=>void}) {
     return ()=>{live=false;if(href)URL.revokeObjectURL(href);};
   },[invite,qr]);
 
-  async function copy() {
+  useEffect(()=>{
+    if(!copied) return;
+    const timer=window.setTimeout(()=>setCopied(null),2600);
+    return ()=>clearTimeout(timer);
+  },[copied]);
+
+  async function copy(choice:CopyChoice) {
     setMessage("");
-    const done=await copyText(invite.message);
-    setCopied(done);
-    setManual(!done);
+    const done=await copyText(choice==="text"?invite.message:invite.url);
+    setCopied(done?choice:null);
+    setManual(done?null:choice);
   }
+
   async function share(image:boolean) {
     if (sending || (image && !asset)) return;
     setSending(true);setMessage("");
@@ -60,22 +101,27 @@ export function InviteQR({game,close}:{game:Game;close:()=>void}) {
   const native=typeof navigator.share==="function";
   const sendImage=!!asset && canSendImage(asset.file);
   const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
-  return <Dialog title="Приглашение" close={close}>
-    <div className="invitation">
+  const personal=invite.personalName;
+  return <div className="invitation">
+    <section className="qr-preview">
       <div className={"qr-scene"+(enlarged?" large":"")}>
-        <Art kind="gift"/><Art kind="star"/>
+        <Art kind={personal?"letter":"gift"}/><Art kind="star"/>
         <button type="button" className="qr-zoom" onClick={()=>zoom(!enlarged)}
           aria-label={enlarged?"Уменьшить QR-код":"Увеличить QR-код"} aria-pressed={enlarged}>
-          <svg className="qr" viewBox={"0 0 "+qr.size+" "+qr.size} role="img" aria-label="QR-код общей ссылки на игру" shapeRendering="crispEdges">
+          <svg className="qr" viewBox={"0 0 "+qr.size+" "+qr.size} role="img" aria-label={personal?"Личный QR-код · "+personal:"QR-код общей ссылки на игру"} shapeRendering="crispEdges">
             <rect width={qr.size} height={qr.size} fill="#fff"/>
             <path fill="#061536" d={qr.path}/>
           </svg>
           <span>{enlarged?<Minimize2/>:<Maximize2/>}</span>
         </button>
-        <div className="qr-code">Код игры <strong>{game.code.slice(0,3)} {game.code.slice(3)}</strong></div>
+        {personal ? <div className="qr-code private-qr"><LockKeyhole/>Одноразовый вход</div> :
+          <div className="qr-code">Код игры <strong>{invite.code.slice(0,3)} {invite.code.slice(3)}</strong></div>}
       </div>
-      {local && <p className="local-warning">Тест на этом устройстве. Для приглашения с другого устройства нужен общий адрес игры.</p>}
-      <h3>Отправить ссылку</h3>
+      {personal && <p className="private-notice">Отправьте в личный чат. Место займёт тот, кто первым откроет приглашение.</p>}
+      {local && <p className="local-warning">При локальном запуске ссылка и QR-код работают только на этом устройстве.</p>}
+    </section>
+    <div className="share-choices">
+      <h3>{personal?"Отправить лично":"Отправить ссылку"}</h3>
       <div className="quick-share">
         <a className="via-tg" href={invite.telegram} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
           <Send aria-hidden="true"/> Telegram
@@ -85,11 +131,16 @@ export function InviteQR({game,close}:{game:Game;close:()=>void}) {
         </a>
       </div>
       {native && <button type="button" className="cta ghost compact" disabled={sending} onClick={()=>share(false)}><Share2/>Другие приложения</button>}
-      <button type="button" className="text-btn copy-invite" onClick={copy} aria-live="polite">
-        {copied?<><Check/>Текст со ссылкой скопирован</>:<><Copy/>Скопировать текст со ссылкой</>}
-      </button>
-      {manual && <label className="copy-fallback">Выделите и скопируйте текст
-        <textarea rows={5} readOnly value={invite.message} onFocus={e=>e.target.select()}/>
+      <div className="copy-options">
+        <button type="button" className="text-btn copy-invite" onClick={()=>copy("text")} aria-live="polite">
+          {copied==="text"?<><Check/>Текст со ссылкой скопирован</>:<><Copy/>Скопировать текст со ссылкой</>}
+        </button>
+        {personal && <button type="button" className="text-btn copy-invite" onClick={()=>copy("link")} aria-live="polite">
+          {copied==="link"?<><Check/>Личная ссылка скопирована</>:<><Link2/>Скопировать ссылку</>}
+        </button>}
+      </div>
+      {manual && <label className="copy-fallback">Выделите и скопируйте {manual==="text"?"текст":"ссылку"}
+        <textarea rows={manual==="text"?5:3} readOnly value={manual==="text"?invite.message:invite.url} onFocus={e=>e.target.select()}/>
       </label>}
       {sendImage && <button type="button" className="cta primary compact" disabled={sending}
         onClick={()=>share(true)}><ImageUp/>Отправить QR-код</button>}
@@ -98,5 +149,5 @@ export function InviteQR({game,close}:{game:Game;close:()=>void}) {
         <p role="status">{failed?"Картинку сохранить не удалось. Можно отправить ссылку или сделать снимок экрана.":"Готовим открытку…"}</p>}
       {message && <p role="status" className="share-help">{message}</p>}
     </div>
-  </Dialog>;
+  </div>;
 }

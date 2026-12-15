@@ -5,12 +5,12 @@ import { LoaderCircle } from "lucide-react";
 import type { Game, GameRequest, GameSummary, Member, Recipient } from "@/lib/game";
 import { api, copyText, GameProblem } from "@/lib/client";
 import { haptic, readInvite, inviteLink } from "@/lib/browser";
-import { InviteQR } from "./InviteQR";
+import { InviteQR, PersonalLink } from "./InviteQR";
 import { bell, quiet } from "@/lib/chimes";
 import { Art, Dialog, Guide, Header, Heading, Snow, Welcome } from "./Winter";
 import { CodeEntry, Invitation, Settings, WishEditor } from "./Forms";
 import { Confirmation, MyGames, Room, Surprise, type Confirm } from "./Room";
-import { ManualEditor, PersonalLink } from "./Manual";
+import { ManualEditor } from "./Manual";
 import { useFormKeyboard } from "./Keyboard";
 import { Pairs } from "./Pairs";
 
@@ -53,11 +53,11 @@ export default function Santa() {
   const main=useRef<HTMLElement>(null);
   const home = screen==="home";
 
-  function notify(text:string) {
+  const notify=useCallback((text:string)=>{
     setNotice(text);
     window.clearTimeout(toastTimer.current);
     toastTimer.current=window.setTimeout(()=>setNotice(""),3000);
-  }
+  },[]);
   function chime(kind:Parameters<typeof bell>[0]) { if(sound) bell(kind); }
   function toggleSound() {
     const next=!sound;
@@ -147,7 +147,7 @@ export default function Santa() {
     main.current?.focus({preventScroll:true});
     window.scrollTo({top:y,behavior:"instant"});
     if (screen==="room" && focusMember.current) {
-      document.getElementById("member-"+focusMember.current)?.scrollIntoView({block:"center",behavior:"instant"});
+      document.getElementById("member-"+focusMember.current)?.scrollIntoView({block:"nearest",behavior:"instant"});
       focusMember.current="";
     }
   },[screen,ready,!!recipient,game?.drawn]);
@@ -166,13 +166,14 @@ export default function Santa() {
     };
   },[]);
 
-  // One independent polling loop per waiting room. Freeze the list while the
+  // Stop showing a personal QR as soon as the participant uses it. Freeze the list while the
   // host is confirming it. The server rejects a stale version atomically.
   const roomCode=game?.code;
   const drawn=game?.drawn;
   const tracking = game?.isHost && game.members.some(m=>m.manual);
   useEffect(()=>{
-    if(!roomCode || (drawn && (!tracking || recipient)) || screen!=="room" || !!popup || busy) return;
+    const sharing=screen==="personal" && !!member;
+    if(!roomCode || (drawn && (!tracking || recipient)) || (!sharing && screen!=="room") || !!popup || busy) return;
     const controller=new AbortController();
     let running=false;
     async function sync() {
@@ -188,6 +189,14 @@ export default function Santa() {
         }
         if(fresh.drawn && !drawn) { haptic("success"); if(sound) bell("draw");setError(""); }
         setGame(fresh);
+        if (sharing) {
+          const seat=fresh.members.find(person=>person.id===member.id);
+          if (!seat?.manual || seat.ticket!==member.ticket) {
+            returnToRoom.current=true;
+            go("room");
+            notify(seat && !seat.manual?"Участник вошёл в игру. Личная ссылка использована.":"Личная ссылка больше не действует.");
+          } else if (seat.name!==member.name) setMember(seat);
+        }
       } catch(e) {
         if (controller.signal.aborted) return;
         if (e instanceof GameProblem && (e.status===404 || e.status===401)) {
@@ -204,14 +213,15 @@ export default function Santa() {
       controller.abort();window.clearInterval(timer);
       document.removeEventListener("visibilitychange",sync);window.removeEventListener("online",sync);window.removeEventListener("focus",sync);
     };
-  },[roomCode,drawn,tracking,recipient,screen,popup,busy,sound,go,refreshGames]);
+  },[roomCode,drawn,tracking,recipient,screen,popup,busy,sound,go,refreshGames,member,notify]);
 
   function games() { if(actionPending.current)return;go("games");void refreshGames(); }
   function back() {
     if(actionPending.current) return;
     if(popup) {setPopup(null);setError("");return;}
     if(recipient) {setRecipient(null);return;}
-    if(screen==="edit"||screen==="wish"||screen==="manual"||screen==="personal"||screen==="pass"||screen==="pairs") {returnToRoom.current=true;go("room");return;}
+    if(screen==="pass") {go("personal");return;}
+    if(screen==="edit"||screen==="wish"||screen==="manual"||screen==="personal"||screen==="pairs") {returnToRoom.current=true;go("room");return;}
     if(fromList.current && (screen==="room"||screen==="invite"||screen==="code"||screen==="create")) {games();return;}
     go("home");void refreshGames();
   }
@@ -288,21 +298,20 @@ export default function Santa() {
     invitationCode.current="";
     go(which);
   }
-  async function copy(person?:Member) {
+  async function copy() {
     if(!game)return;
-    const link=inviteLink(game.code,person?.ticket);
+    const link=inviteLink(game.code);
     if(await copyText(link)) {haptic("success");notify("Ссылка скопирована")}
     else setPopup({action:"link",link});
   }
-  async function share(person?:Member) {
+  async function share() {
     if(!game)return;
-    const url=inviteLink(game.code,person?.ticket);
-    const text=person?"✉️ "+person.name+", это ваша личная ссылка на «Тайного Санту». Откройте её в своём браузере и никому не пересылайте.":
-      game.drawn?"🎁 Жеребьёвка в игре «"+game.title+"» прошла! Откройте игру в том же браузере, где вы вступили, и узнайте, кому дарить подарок.":"🎄 Сыграем в Тайного Санту? Присоединяйтесь к игре «"+game.title+"» по ссылке или введите код "+game.code+".";
+    const url=inviteLink(game.code);
+    const text="🎁 Жеребьёвка в игре «"+game.title+"» прошла! Откройте игру в том же браузере, где вы вступили, и узнайте, кому дарить подарок.";
     if(navigator.share) {
       try {await navigator.share({text,url});return} catch(e) {if((e as Error).name==="AbortError") return}
     }
-    if(await copyText(text+"\n"+url)) notify(person?"Личная ссылка скопирована":game.drawn?"Сообщение скопировано для чата":"Приглашение скопировано для чата");
+    if(await copyText(text+"\n"+url)) notify("Сообщение скопировано для чата");
     else setPopup({action:"link",link:url});
   }
 
@@ -321,6 +330,7 @@ export default function Santa() {
     </picture>}
     <Snow/>
     <Header home={home} games={list.length} back={back} onGames={games} onHelp={()=>{if(!busy)setPopup({action:"guide"})}}
+      inGames={screen==="games"} onHome={()=>{if(!busy){go("home");void refreshGames()}}}
       sound={sound} toggleSound={toggleSound}/>
     <main className={home?"hero":"inside"} ref={main} tabIndex={-1}>
       {home ? <Welcome create={create} join={join}/> :
@@ -331,12 +341,11 @@ export default function Santa() {
         {screen==="code" && <CodeEntry {...form} initial={invitationCode.current}/>}
         {screen==="invite" && game && <Invitation {...form} initialName={profileName} game={game} home={()=>go("home")}/>}
         {screen==="room" && game && <Room {...form} error={showError || ""} game={game} confirm={ask}
-          share={()=>share()} copy={()=>copy()} recipient={recipient} hide={()=>setRecipient(null)} pending={pending}
+          share={share} copy={copy} recipient={recipient} hide={()=>setRecipient(null)} pending={pending}
           edit={()=>toEditor("edit")} wish={()=>toEditor("wish")} qr={()=>setPopup({action:"qr"})} pairs={()=>toEditor("pairs")}
           manual={m=>toEditor("manual",m)} personal={m=>toEditor("personal",m)} addedId={addedId}/>}
         {screen==="manual" && game && <ManualEditor {...form} game={game} member={member}/>}
-        {screen==="personal" && member && game && <PersonalLink member={member} drawn={game.drawn}
-          send={()=>share(member)} copy={()=>copy(member)} pass={()=>go("pass")}/>}
+        {screen==="personal" && member && game?.isHost && <PersonalLink member={member} game={game} pass={()=>go("pass")} back={back}/>}
         {screen==="pass" && member && game && <Surprise {...form} game={game} member={member} recipient={recipient}
           hide={()=>{returnToRoom.current=true;go("room")}}/>}
         {screen==="wish" && game && <WishEditor {...form} game={game}/>}
@@ -346,7 +355,7 @@ export default function Santa() {
     </main>
     {popup && (popup.action==="guide" ? <Guide close={back}/> :
        popup.action==="qr" ? game?.isHost && <InviteQR game={game} close={back}/> : popup.action==="link" ?
-       <Dialog title={screen==="personal"?"Личная ссылка":"Ссылка на игру"} close={back}><p>{screen==="personal"?"Отправьте эту ссылку только указанному участнику.":"Скопируйте эту ссылку и отправьте близким."}</p><input aria-label="Ссылка на игру" readOnly value={popup.link} onFocus={e=>e.target.select()}/><button className="cta primary" onClick={back}>Готово</button></Dialog> :
+       <Dialog title="Ссылка на игру" close={back}><p>Скопируйте эту ссылку и отправьте близким.</p><input aria-label="Ссылка на игру" readOnly value={popup.link} onFocus={e=>e.target.select()}/><button className="cta primary" onClick={back}>Готово</button></Dialog> :
        game && <Confirmation game={game} choice={popup} send={send} busy={busy} error={error} close={back}/>)}
     <div role="status" className={"toast"+(notice?" visible":"")}>{notice}</div>
   </div>;
