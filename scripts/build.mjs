@@ -26,6 +26,8 @@ const entry = outputFor("server/client.tsx");
 const lights = transformSync(readFileSync("server/lights.css","utf8"),{loader:"css",minify:true,target:["safari15.4","chrome96","firefox100"]});
 const url = p=>"/build/"+path.basename(p);
 const page=readFileSync("server/index.html","utf8")
+  // A partial WebP on a cold connection would leave bulbs floating in the air.
+  .replace("__FIR__",readFileSync("public/art/tree.webp").toString("base64"))
   .replace("__LIGHTS__",lights.code).replace("__IGNITE__",url(outputFor("server/ignite.ts")))
   .replaceAll("__JS__",url(entry)).replaceAll("__CSS__",url(client.metafile.outputs[entry].cssBundle));
 writeFileSync(out+"/index.html",page);

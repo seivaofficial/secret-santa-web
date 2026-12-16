@@ -57,7 +57,11 @@ export function useCurtain(ready: boolean, home: boolean): void {
       document.removeEventListener("keydown", key);
     };
 
-    if (reduced || !home || now >= 1300) {
+    // Time spent waiting for the first response isn't time seeing the lights.
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const painted = performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
+    const finishBy = (painted ?? navigation?.responseEnd ?? 0) + 1100;
+    if (reduced || !home || now >= finishBy) {
       leave();
       return;
     }
@@ -65,7 +69,7 @@ export function useCurtain(ready: boolean, home: boolean): void {
     boot.addEventListener("click", skip);
     document.addEventListener("keydown", key);
 
-    const revealAt = Math.min(now + 900, 1300);
+    const revealAt = Math.min(now + 900, finishBy);
     const image = document.querySelector<HTMLImageElement>(".welcome-art img");
     if (boot.dataset.touched === "true") {
       shorten(Math.min(revealAt, now + 250));
