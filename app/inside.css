@@ -1,7 +1,5 @@
 /* Inner screens */
-.boot,.finding{display:grid;justify-items:center;align-content:center;gap:18px;text-align:center}
-.boot{min-height:100dvh}
-.boot img{width:98px;height:98px}
+.finding{display:grid;justify-items:center;align-content:center;gap:18px;text-align:center}
 .finding h1{font-size:1.9rem}
 .inner{background:#061944}
 .inner:before{content:"";position:fixed;z-index:-2;inset:0;background:linear-gradient(rgba(1,12,48,.06),rgba(1,12,48,.12)),url(/art/village.webp) center/100% 100% no-repeat}

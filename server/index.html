@@ -17,11 +17,55 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/santa-180.png">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/nunito-cyrillic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/onest-cyrillic-wght-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="__CSS__">
-  <script type="module" src="__JS__"></script>
+  <link rel="preload" as="image" href="/art/tree.webp">
+  <link rel="preload" as="style" href="__CSS__">
+  <link rel="modulepreload" href="__JS__">
+  <style>__LIGHTS__</style>
 </head>
 <body>
-  <div id="app"><div class="boot"><img src="/art/hat.webp" alt=""><span>Зажигаем огоньки…</span></div></div>
-  <noscript>Чтобы открыть игру, включите JavaScript и попробуйте ещё раз.</noscript>
+  <button id="santa-boot" type="button" aria-label="Зажигаем огоньки… Нажмите, чтобы зажечь все сразу">
+    <span class="boot-sky" aria-hidden="true"></span>
+    <span class="boot-string" aria-hidden="true">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M0 0 Q500 200 1000 0" vector-effect="non-scaling-stroke" fill="none" stroke="#0c2845"/>
+      </svg>
+      <i style="--x:8;--y:29;--r:18deg;--n:0"></i>
+      <i style="--x:15;--y:51;--r:15deg;--n:1"></i>
+      <i style="--x:22;--y:69;--r:12deg;--n:2"></i>
+      <i style="--x:29;--y:82;--r:9deg;--n:3"></i>
+      <i style="--x:36;--y:92;--r:6deg;--n:4"></i>
+      <i style="--x:43;--y:98;--r:3deg;--n:5"></i>
+      <i style="--x:50;--y:100;--r:0deg;--n:6"></i>
+      <i style="--x:57;--y:98;--r:-3deg;--n:7"></i>
+      <i style="--x:64;--y:92;--r:-6deg;--n:8"></i>
+      <i style="--x:71;--y:82;--r:-9deg;--n:9"></i>
+      <i style="--x:78;--y:69;--r:-12deg;--n:10"></i>
+      <i style="--x:85;--y:51;--r:-15deg;--n:11"></i>
+      <i style="--x:92;--y:29;--r:-18deg;--n:12"></i>
+    </span>
+    <span class="boot-globe" aria-hidden="true">
+      <span class="boot-glass">
+        <span class="boot-tree">
+          <img src="/art/tree.webp" alt="" width="288" height="288" fetchpriority="high" draggable="false">
+          <i style="left:75%;top:79%;--n:0"></i>
+          <i style="left:28%;top:65%;--n:1"></i>
+          <i style="left:52%;top:66%;--n:2"></i>
+          <i style="left:65%;top:43%;--n:3"></i>
+          <i style="left:36%;top:46%;--n:4"></i>
+          <i style="left:50%;top:28%;--n:5"></i>
+          <i class="boot-star" style="left:50%;top:10%;--n:6"></i>
+        </span>
+        <span class="boot-flakes"></span>
+      </span>
+      <span class="boot-stand"><span>✦</span></span>
+      <span class="boot-twinkle"></span>
+    </span>
+    <span class="boot-title" aria-hidden="true">Зажигаем <strong>огоньки<span>.</span><span>.</span><span>.</span></strong></span>
+  </button>
+  <script type="module" async src="__IGNITE__"></script>
+  <div id="app"></div>
+  <link rel="stylesheet" href="__CSS__">
+  <script type="module" src="__JS__"></script>
+  <noscript><style>#santa-boot{display:none}</style>Чтобы открыть игру, включите JavaScript и попробуйте ещё раз.</noscript>
 </body>
 </html>

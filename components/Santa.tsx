@@ -12,6 +12,7 @@ import { CodeEntry, Invitation, Settings, WishEditor } from "./Forms";
 import { Confirmation, MyGames, Room, Surprise, type Confirm } from "./Room";
 import { ManualEditor } from "./Manual";
 import { useFormKeyboard } from "./Keyboard";
+import { useCurtain } from "../server/curtain";
 import { Pairs } from "./Pairs";
 
 type Screen = "home" | "create" | "code" | "find" | "invite" | "room" | "wish" | "edit" | "games" | "gone" | "manual" | "personal" | "pass" | "pairs";
@@ -52,6 +53,7 @@ export default function Santa() {
   const loaded=useRef(false);
   const main=useRef<HTMLElement>(null);
   const home = screen==="home";
+  useCurtain(ready,home);
 
   const notify=useCallback((text:string)=>{
     setNotice(text);

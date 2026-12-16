@@ -1,0 +1,214 @@
+/* Critical styles are served in the first document, before the game and SDK. */
+#santa-boot {
+  --size:min(68vw,43vh,374px);
+  --shine:#ffdd86;
+  --spark:polygon(50% 0%,59% 37%,100% 50%,59% 61%,50% 100%,41% 61%,0% 50%,41% 37%);
+  box-sizing:border-box;
+  position:fixed;inset:0;z-index:1000;
+  width:100%;height:100%;overflow:hidden;
+  margin:0;padding:var(--safe-top,env(safe-area-inset-top,0px)) 0 var(--safe-bottom,env(safe-area-inset-bottom,0px));
+  border:none;border-radius:0;appearance:none;-webkit-appearance:none;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:#06184b;color:white;
+  isolation:isolate;cursor:pointer;user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  opacity:1;transition:opacity .29s ease-in;
+}
+#santa-boot:active{transform:none}
+#santa-boot:focus-visible{outline:3px solid var(--shine);outline-offset:-6px}
+#santa-boot.leaving{opacity:0}
+#santa-boot *{pointer-events:none;box-sizing:border-box}
+.boot-sky,.boot-sky::before,.boot-sky::after{position:absolute;inset:0}
+.boot-sky{
+  z-index:-1;
+  background:radial-gradient(ellipse 52% 65% at 50% 46%,#4074ea70,transparent 78%),
+             url(/art/village.webp) center bottom/100% 100% no-repeat,
+             linear-gradient(#02103b,#072b82);
+}
+@media(max-aspect-ratio:9/10){
+  .boot-sky{background-image:radial-gradient(ellipse 85% 55% at 50% 46%,#3c73eb80,transparent 78%),url(/art/winter.webp),linear-gradient(#02103b,#072b82)}
+}
+.boot-sky::before,.boot-sky::after{
+  content:"";top:-220px;bottom:-20px;
+  background-image:
+    radial-gradient(circle at 22px 47px,#fff 1px,transparent 2px),
+    radial-gradient(circle at 123px 171px,#bde6ff 1px,transparent 2.5px),
+    radial-gradient(circle at 208px 142px,#ffffffbe .5px,transparent 1.5px),
+    radial-gradient(circle at 270px 81px,#ffffffb0 1.5px,transparent 3px),
+    radial-gradient(circle at 151px 10px,#ffffffa6 .5px,transparent 1.5px);
+  background-size:314px 210px;
+  opacity:.74;animation:boot-snow 5s linear infinite;
+}
+.boot-sky::after{
+  background-size:391px 210px;background-position:63px 25px;
+  opacity:.45;animation-duration:3s;animation-delay:-1.5s;
+}
+@keyframes boot-snow{to{transform:translateY(210px)}}
+
+/* The bulb locations follow the curve of the suspended wire. */
+.boot-string{
+  position:absolute;left:-4%;right:-4%;top:-2vh;height:min(12vh,10vw);
+  filter:drop-shadow(0 1px 1px #5496c680);
+  font-size:clamp(11px,1.55vw,24px);
+}
+#santa-boot .boot-string svg{width:100%;height:100%;overflow:visible;stroke-width:3px;display:block}
+.boot-string i{
+  position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);
+  transform-origin:top;transform:translate(-50%,-12%) rotate(var(--r));
+  width:.56em;height:.52em;border-radius:.12em;
+  background:linear-gradient(90deg,#664124,#d99b40 24%,#ffec9a 49%,#915525 84%,#512515);
+  box-shadow:0 .16em .08em #290e11;
+  color:#ffab2d;
+}
+.boot-string i:nth-of-type(4n){color:#ff484b}
+.boot-string i:nth-of-type(4n+2){color:#54f7e4}
+.boot-string i::before,.boot-string i::after{
+  content:"";position:absolute;top:100%;left:-40%;
+  width:180%;height:260%;
+  border-radius:60% 60% 65% 65%/72% 72% 47% 47%;
+  background:radial-gradient(ellipse at 40% 29%,white 3%,transparent 18%),currentColor;
+  box-shadow:inset .1em .1em .25em #fff9,inset -.1em -.25em .25em #49063166;
+  opacity:.55;
+}
+.boot-string i::after{
+  background:radial-gradient(ellipse at 50% 55%,#ffffe9 18%,currentColor 72%);
+  box-shadow:0 0 .35em .12em currentColor,0 0 1.2em .18em currentColor;
+  animation:boot-bulb .2s ease-out calc(var(--n)*50ms) backwards,
+            boot-glow 1.4s ease-in-out calc(.2s + var(--n)*.14s) infinite alternate;
+  opacity:1;
+}
+@keyframes boot-bulb{from{opacity:0;transform:scale(.68)}75%{opacity:1;transform:scale(1.15)}}
+@keyframes boot-glow{to{opacity:.5}}
+@media(max-width:740px){
+  .boot-string{left:-13%;right:-13%;height:min(13vh,20vw);font-size:clamp(13px,3.7vw,18px)}
+  .boot-string i:nth-of-type(even){display:none}
+  .boot-string i:nth-of-type(5),.boot-string i:nth-of-type(11){color:#ff484b}
+  .boot-string i:nth-of-type(3),.boot-string i:nth-of-type(9){color:#54f7e4}
+}
+@media(max-height:480px){.boot-string{top:-5vh;font-size:10px}}
+@media(max-height:320px){.boot-string{display:none}}
+
+/* A glass dome with two reflected highlights and snow under the tree. */
+.boot-globe{
+  position:relative;flex:none;
+  width:var(--size);height:var(--size);font-size:calc(var(--size)/100);
+  margin:0 0 12em;
+  animation:boot-rise .55s cubic-bezier(.2,.95,.36,1.25) both;
+}
+@keyframes boot-rise{from{transform:scale(.88) translateY(4%)}}
+.boot-glass{
+  position:absolute;inset:0;
+  border-radius:50%;overflow:hidden;
+  background:radial-gradient(ellipse 74% 19% at 50% 94%,#aac5ff 0%,#e0efff 40%,#fff 59%,transparent 61%),
+    radial-gradient(ellipse at 50% 68%,#69d7ff 0%,#448deb 46%,#1854b9ba 66%,#87d9ffba 80%);
+  box-shadow:0 0 0 .36em #c4f6ffcc,0 0 3em #6acaff,0 0 16em #228effa6,
+             inset 0 0 1.2em #fffc,inset 0 0 7em 1em #b8f2ff91;
+}
+.boot-glass::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(ellipse 25% 6% at 50% 83%,#1c439fba,transparent),
+             radial-gradient(ellipse 36% 12% at 50% 86%,#f2faff 22%,transparent 32%);
+}
+.boot-glass::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(ellipse 14% 3.2% at 49% 6%,#fff9,transparent),
+    radial-gradient(ellipse 25% 12% at 50% 9%,#fff3,transparent),
+    radial-gradient(ellipse 3% 12% at 7% 36%,#fff7,transparent),
+    radial-gradient(ellipse 3% 13% at 93% 65%,#d4f7ff9c,transparent),
+    linear-gradient(140deg,#a1f8ff38 17%,transparent 28% 68%,#e5ffff2b);
+  transform:rotate(var(--glint,-34deg));transition:transform .18s ease-out;
+  box-shadow:inset 0 .6em .6em #fff9,inset 0 0 4em #a9e8ff70;
+}
+.boot-tree{
+  position:absolute;left:10%;top:10%;width:80%;height:80%;
+}
+.boot-tree img{
+  display:block;width:100%;height:100%;
+  animation:boot-fir .7s ease-out backwards;
+}
+@keyframes boot-fir{from{filter:brightness(.65) saturate(.84)}}
+.boot-tree i{
+  position:absolute;display:block;width:2.9em;height:2.9em;
+  margin:-1.45em;border-radius:50%;color:#ffbd20;background:#fffbe6;
+  box-shadow:0 0 1em .5em #fff49c,0 0 3em 1.5em currentColor,0 0 7em 3em #ffb72f96;
+  animation:boot-bulb .24s ease-out calc(.08s + var(--n)*.09s) backwards,
+            boot-glow 1s ease-in-out calc(.42s + var(--n)*.19s) infinite alternate;
+}
+.boot-tree .boot-star{color:#ffcf38;box-shadow:0 0 3em 1em #fffaae,0 0 9em 4em currentColor;background:#ffea8b}
+.boot-star::before,.boot-star::after{
+  content:"";position:absolute;inset:-6em;clip-path:var(--spark);background:#fff9c1;
+  animation:boot-star 1.8s .62s ease-in-out infinite;
+}
+.boot-star::after{inset:-3em;transform:rotate(45deg);background:#fff}
+@keyframes boot-star{0%,100%{opacity:.5}12%{opacity:1;scale:1.4}55%{opacity:.8;scale:.7}}
+.boot-flakes{
+  position:absolute;inset:-24em -8em 0;
+  background:
+   radial-gradient(circle at 13% 65%,#fff 0 .5em,transparent .95em),
+   radial-gradient(circle at 64% 90%,#fff 0 .45em,transparent .7em),
+   radial-gradient(circle at 81% 28%,#fff 0 .27em,transparent .52em),
+   radial-gradient(circle at 32% 18%,#fff 0 .23em,transparent .48em);
+  background-size:30em 24em;
+  opacity:.86;animation:boot-flakes 1.65s linear infinite;
+}
+@keyframes boot-flakes{from{transform:translateX(2em)}50%{transform:translate(-2em,12em)}to{transform:translate(2em,24em)}}
+.boot-stand{
+  position:absolute;left:16%;right:16%;bottom:-3%;height:15%;
+  border-radius:12% 12% 18% 18%/30% 30% 37% 37%;
+  background:linear-gradient(90deg,#5f0927,#c31022 16%,#f83935 32%,#cb1426 67%,#7d001c 93%,#ab1023);
+  box-shadow:inset 0 -.8em 1em #580f29,inset 0 1.35em 1em #59031c,0 3em 3em #020d368c;
+  display:grid;place-items:center;
+}
+.boot-stand::before,.boot-stand::after{
+  content:"";position:absolute;inset:-1em -.6em auto;height:22%;
+  border-radius:8% 8% 20% 20%/40% 40% 55% 55%;
+  background:linear-gradient(90deg,#9d430b,#ffca55 12%,#fffac2 27%,#ffcc5c 38%,#e68d1a 80%,#ffde68 93%,#8c400a);
+  box-shadow:inset 0 .4em .25em #fff9ad94,inset 0 -.7em .5em #943d17a3,0 .6em .7em #4a102f99;
+}
+.boot-stand::after{top:auto;bottom:-.75em;left:-2em;right:-2em;height:27%}
+.boot-stand span{
+  opacity:.96;color:#fff4a3;text-shadow:-3em -.06em .04em #ffba51,3em -.06em .04em #ffba51,
+    -6em -.18em .04em #ffc257,6em -.18em .04em #ffc257,0 0 .6em #fa0;
+  font:5em/1 system-ui,sans-serif;
+}
+.boot-stand span::before,.boot-stand span::after{
+  content:"";position:absolute;top:44%;width:.45em;height:.45em;
+  border-radius:100%;background:linear-gradient(90deg,#ffb632,#fff19d,#ffb632);
+  box-shadow:3em -.07em #ffc251;
+}
+.boot-stand span::before{left:15%}
+.boot-stand span::after{right:15%;transform:rotateY(180deg)}
+.boot-twinkle{
+  position:absolute;left:-6%;top:26%;width:7em;height:7em;
+  filter:drop-shadow(0 0 1.2em #ffce4e);
+}
+.boot-twinkle::before,.boot-twinkle::after{
+  content:"";position:absolute;inset:0;clip-path:var(--spark);background:#fff2a1;
+  animation:boot-star 2s ease-in-out infinite;
+}
+.boot-twinkle::after{inset:34em -104em -32em 106em;animation-delay:-.8s}
+.boot-title{
+  position:relative;white-space:nowrap;
+  font:1000 clamp(21px,min(7.4vw,5vh),44px)/1.13 Nunito,system-ui,sans-serif;
+  letter-spacing:-.025em;text-shadow:0 .08em .1em #05174a;
+}
+.boot-title strong{font-weight:inherit;color:var(--shine)}
+.boot-title .boot-retry{display:block;font-size:.78em;margin-top:.35em}
+.boot-title strong span{display:inline-block;animation:boot-dot .92s ease-in-out infinite}
+.boot-title strong span:nth-child(2){animation-delay:.12s}
+.boot-title strong span:nth-child(3){animation-delay:.24s}
+@keyframes boot-dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-.2em)}}
+#santa-boot:active .boot-string i::after,
+#santa-boot[data-touched] .boot-string i::after,
+#santa-boot:active .boot-tree i,
+#santa-boot[data-touched] .boot-tree i{animation:none;opacity:1}
+#santa-boot[data-touched] .boot-star::before{animation:boot-flare .56s ease-out}
+@keyframes boot-flare{0%{transform:scale(.75)}35%{transform:scale(2.6) rotate(12deg)}100%{transform:scale(1) rotate(90deg)}}
+#santa-boot .boot-spark{
+  position:absolute;width:14px;height:14px;background:#ffdf6b;
+  clip-path:var(--spark);
+}
+@media(prefers-reduced-motion:reduce){
+  #santa-boot,#santa-boot *,#santa-boot *::before,#santa-boot *::after{animation:none!important;transition:none!important}
+}
